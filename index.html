@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rincón del Viajero - Tu Pausa Perfecta</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome para iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter (para tipografía sans-serif moderna) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Configuración de Tailwind CSS para colores personalizados y fuentes */
+        :root {
+            --primary-dark: #2C3E50;
+            --secondary-warm: #E67E22;
+            --neutral-light: #ECF0F1;
+            --accent-fresh: #27AE60;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--neutral-light);
+            overflow-x: hidden; /* Evita el scroll horizontal */
+        }
+        /* Estilos generales para secciones */
+        .section-padding {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+        /* Navbar custom styles */
+        .custom-navbar {
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            z-index: 1000;
+        }
+        .custom-navbar.scrolled {
+            background-color: rgba(44, 62, 80, 0.95); /* primary-dark con opacidad */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        .custom-navbar .nav-link {
+            transition: color 0.3s ease;
+        }
+        .custom-navbar .nav-link:hover {
+            color: var(--secondary-warm);
+        }
+        .custom-navbar .nav-link.active {
+            color: var(--secondary-warm);
+            font-weight: 600;
+        }
+        /* Hero Section */
+        .hero-video {
+            object-fit: cover;
+            filter: brightness(0.5) contrast(1.1); /* Oscurece el video */
+        }
+        
+        /* About Section */
+        .benefit-item {
+            transition: transform 0.3s ease;
+        }
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+        /* Services Section */
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        .gallery-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .whatsapp-btn:hover {
+            background-color: #1DA851; /* Tono más oscuro de WhatsApp verde */
+            transform: translateY(-3px);
+        }
+        /* Footer Social Icons */
+        .social-icons a {
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-inter">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 w-full bg-transparent py-4 custom-navbar">
+        <nav class="container mx-auto flex items-center justify-between px-4">
+            <a href="#home" class="text-white text-2xl font-bold hover:text-[#E67E22] transition-colors duration-300" aria-label="Página de inicio El Rincón del Viajero">
+                El Rincón del Viajero
+            </a>
+            <button class="md:hidden text-white focus:outline-none" id="navbar-toggle">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            <div class="hidden md:flex space-x-8" id="navbar-links">
+                <a href="#home" class="nav-link text-white text-lg hover:text-[#E67E22] transition-colors duration-300">Home</a>
+                <a href="#about" class="nav-link text-white text-lg hover:text-[#E67E22] transition-colors duration-300">Sobre Nosotros</a>
+                <a href="#services" class="nav-link text-white text-lg hover:text-[#E67E22] transition-colors duration-300">Servicios</a>
+                <a href="#location-contact" class="nav-link text-white text-lg hover:text-[#E67E22] transition-colors duration-300">Ubicación & Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative w-full h-screen flex items-center justify-center text-center text-white overflow-hidden">
+            <img src="/assets/images/viviendas.jpeg" class="absolute inset-0 w-full h-full hero-video">
+                <!-- <source src="/assets/video/hero-video.mp4" type="video/mp4">
+                Tu navegador no soporta el tag de video. -->
+            </img>
+            <div class="absolute inset-0 hero-overlay"></div>
+            <div class="relative z-10 max-w-3xl p-5">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight">EL RINCÓN DEL VIAJERO</h1>
+                <p class="text-xl md:text-2xl lg:text-3xl mb-10 font-light">Tu Pausa Perfecta en el Camino.</p>
+                <a href="#services" class="inline-block bg-[#E67E22] text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-[#d86c1c] transition-all duration-300 transform hover:-translate-y-1">Explora Nuestras Habitaciones</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="bg-[#ECF0F1] text-[#2C3E50] section-padding">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-center text-[#2C3E50]">Un Oasis de Descanso para tu Viaje</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                    <div class="md:w-1/2">
+                        <p class="text-lg leading-relaxed mb-6">En El Rincón del Viajero, comprendemos las exigencias del camino. Hemos creado un espacio diseñado para ofrecerte la tranquilidad y el confort que necesitas, ya sea por unas horas o por el día completo.</p>
+                        <p class="text-lg leading-relaxed mb-8">Nuestras habitaciones son tu refugio personal, equipadas con todo lo necesario para que puedas relajarte, trabajar o simplemente recargar energías antes de continuar tu aventura.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                            <div class="bg-[#2C3E50] text-white p-6 rounded-lg shadow-md benefit-item">
+                                <i class="fas fa-clock text-4xl text-[#27AE60] mb-4"></i>
+                                <span class="block text-xl font-semibold mb-2">Flexibilidad</span>
+                                <p class="text-sm text-gray-300">Alquiler por horas o por el día.</p>
+                            </div>
+                            <div class="bg-[#2C3E50] text-white p-6 rounded-lg shadow-md benefit-item">
+                                <i class="fas fa-bed text-4xl text-[#27AE60] mb-4"></i>
+                                <span class="block text-xl font-semibold mb-2">Comodidad</span>
+                                <p class="text-sm text-gray-300">Espacios acogedores y bien equipados.</p>
+                            </div>
+                            <div class="bg-[#2C3E50] text-white p-6 rounded-lg shadow-md benefit-item">
+                                <i class="fas fa-lock text-4xl text-[#27AE60] mb-4"></i>
+                                <span class="block text-xl font-semibold mb-2">Privacidad</span>
+                                <p class="text-sm text-gray-300">Tu propio espacio, sin interrupciones.</p>
+                            </div>
+                            <div class="bg-[#2C3E50] text-white p-6 rounded-lg shadow-md benefit-item">
+                                <i class="fas fa-wifi text-4xl text-[#27AE60] mb-4"></i>
+                                <span class="block text-xl font-semibold mb-2">Conveniencia</span>
+                                <p class="text-sm text-gray-300">Conexión y servicios esenciales.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-5">
+                        <img src="/assets/images/about-image.jpg" alt="Interior de habitación acogedora" class="w-full h-auto rounded-lg shadow-xl" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="bg-[#2C3E50] text-white section-padding">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-center text-[#E67E22]">Servicios Adaptados a tu Ritmo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
+                    <div class="bg-[#ECF0F1] text-[#2C3E50] rounded-lg shadow-lg service-card">
+                        <img src="/assets/images/room1.jpg" alt="Estancia Express" class="w-full h-64 object-cover rounded-t-lg" />
+                        <div class="p-8">
+                            <h3 class="text-3xl font-bold mb-2">Estancia Express</h3>
+                            <p class="text-xl text-[#E67E22] mb-4">Alquiler por Horas</p>
+                            <p class="text-lg leading-relaxed mb-6 text-gray-700">Perfecta para conexiones, reuniones o un breve respiro. Disfruta de nuestras instalaciones por [X] horas.</p>
+                            <ul class="list-none p-0 m-0">
+                                <li class="text-base text-gray-600 mb-2"><i class="fas fa-check-circle text-[#27AE60] mr-2"></i>Wi-Fi de alta velocidad</li>
+                                <li class="text-base text-gray-600 mb-2"><i class="fas fa-check-circle text-[#27AE60] mr-2"></i>Aire Acondicionado/Calefacción</li>
+                                <li class="text-base text-gray-600 mb-2"><i class="fas fa-check-circle text-[#27AE60] mr-2"></i>Baño privado con amenities</li>
+                                <li class="text-base text-gray-600"><i class="fas fa-check-circle text-[#27AE60] mr-2"></i>TV por cable/streaming</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-[#ECF0F1] text-[#2C3E50] rounded-lg shadow-lg service-card">
+                        <img src="/assets/images/room2.jpg" alt="Jornada Completa" class="w-full h-64 object-cover rounded-t-lg" />
+                        <div class="p-8">
+                            <h3 class="text-3xl font-bold mb-2">Jornada Completa</h3>
+                            <p class="text-xl text-[#E67E22] mb-4">Alquiler por Día</p>
+                            <p class="text-lg leading-relaxed mb-6 text-gray-700">Ideal para una jornada de trabajo remoto, preparación de viaje o un día completo de descanso antes de seguir.</p>
+                            <ul class="list-none p-0 m-0">
+                                <li class="text-base text-gray-600 mb-2"><i class="fas fa-check-circle text-[#27AE60] mr-2"></i>Todo lo anterior</li>
+                                <li class="text-base text-gray-600 mb-2"><i class="fas fa-check-circle text-[#27AE60] mr-2"></i>Acceso a zona de café/té</li>
+                                <li class="text-base text-gray-600"><i class="fas fa-check-circle text-[#27AE60] mr-2"></i>Espacio de trabajo amplio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-center text-3xl font-bold mb-8 text-white">Nuestras Instalaciones</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img src="/assets/images/room3.jpg" alt="Instalación 1" class="w-full h-48 object-cover rounded-lg shadow-md gallery-item" />
+                    <img src="/assets/images/bathroom.jpg" alt="Instalación 2" class="w-full h-48 object-cover rounded-lg shadow-md gallery-item" />
+                    <img src="/assets/images/reception.jpg" alt="Instalación 3" class="w-full h-48 object-cover rounded-lg shadow-md gallery-item" />
+                    <img src="/assets/images/room4.jpg" alt="Instalación 4" class="w-full h-48 object-cover rounded-lg shadow-md gallery-item" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Contact Section -->
+        <section id="location-contact" class="bg-[#ECF0F1] text-[#2C3E50] section-padding">
+            <div class="container mx-auto px-4">
+                <h2 class="section-title text-center text-[#2C3E50]">Encuéntranos y Conéctate</h2>
+                <div class="flex flex-col md:flex-row gap-12 justify-center">
+                    <div class="md:w-1/2 p-4">
+                        <h3 class="text-3xl font-bold text-[#E67E22] mb-6">Nuestra Ubicación</h3>
+                        <p class="text-lg mb-4"><strong>Dirección:</strong> Pilcomayo 1780, Aldo Bonzi, Buenos Aires, Argentina</p>
+                        <p class="text-lg mb-6"><strong>Referencias:</strong> A solo 30 minutos del Aeropuerto Internacional Ezeiza. Fácil acceso desde la Autopista Richieri.</p>
+                        <div class="w-full h-80 rounded-lg overflow-hidden shadow-lg map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3279.6601338210207!2d-58.524568887990114!3d-34.713751272802085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccf3cecb2c315%3A0xe8389ce389888bb4!2sPilcomayo%201780%2C%20B1785%20Aldo%20Bonzi%2C%20Provincia%20de%20Buenos%20Aires%2C%20Argentina!5e0!3m2!1ses!2sus!4v1752963210827!5m2!1ses!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3279.6601338210207!2d-58.524568887990114!3d-34.713751272802085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccf3cecb2c315%3A0xe8389ce389888bb4!2sPilcomayo%201780%2C%20B1785%20Aldo%20Bonzi%2C%20Provincia%20de%20Buenos%20Aires%2C%20Argentina!5e0!3m2!1ses!2sus!4v1752963210827!5m2!1ses!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-4">
+                        <h3 class="text-3xl font-bold text-[#E67E22] mb-6">Contacto Directo</h3>
+                        <p class="text-xl font-semibold mb-8 text-[#2C3E50]">¿Listo para tu pausa? Chatea con nosotros al instante.</p>
+                        <a href="https://wa.me/TUNUMERODEWHATSAPP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-[#25D366] text-white px-8 py-4 rounded-full text-xl font-bold hover:bg-[#1DA851] transition-all duration-300 transform hover:-translate-y-1 whatsapp-btn">
+                            <i class="fab fa-whatsapp text-2xl mr-3"></i> Chatea por WhatsApp
+                        </a>
+                        <div class="mt-8 text-lg text-gray-700">
+                            <p class="mb-3"><i class="fas fa-phone-alt text-[#E67E22] mr-3"></i> +XX XXX XXX XXXX</p>
+                            <p class="mb-3"><i class="fas fa-envelope text-[#E67E22] mr-3"></i> info@elrincondelviajero.com</p>
+                            <p class="mt-6 font-semibold"><strong>Horarios de Atención:</strong> Atención 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#2C3E50] text-white py-8">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-center md:text-left mb-4 md:mb-0">
+                <p class="text-sm text-gray-400">© 2025 El Rincón del Viajero. Todos los derechos reservados.</p>
+            </div>
+            <div class="text-center mb-4 md:mb-0">
+                <a href="#home" class="text-white text-xl font-bold hover:text-[#E67E22] transition-colors duration-300">El Rincón del Viajero</a>
+            </div>
+            <div class="text-center md:text-right">
+                <div class="flex justify-center md:justify-end space-x-6">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-white text-2xl hover:text-[#E67E22] transition-colors duration-300" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-white text-2xl hover:text-[#E67E22] transition-colors duration-300" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para el efecto de scroll del Navbar
+        const navbar = document.querySelector('.custom-navbar');
+        const navbarToggle = document.getElementById('navbar-toggle');
+        const navbarLinks = document.getElementById('navbar-links');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle para el menú hamburguesa en móvil
+        navbarToggle.addEventListener('click', () => {
+            navbarLinks.classList.toggle('hidden');
+            navbarLinks.classList.toggle('flex');
+            navbarLinks.classList.toggle('flex-col'); /* Para apilar en móvil */
+            navbarLinks.classList.toggle('bg-[#2C3E50]'); /* Fondo para el menú abierto */
+            navbarLinks.classList.toggle('absolute');
+            navbarLinks.classList.toggle('top-full');
+            navbarLinks.classList.toggle('right-0');
+            navbarLinks.classList.toggle('w-full');
+            navbarLinks.classList.toggle('p-4');
+            navbarLinks.classList.toggle('rounded-lg');
+            navbarLinks.classList.toggle('shadow-lg');
+            navbarLinks.classList.toggle('space-y-4'); /* Espacio entre enlaces apilados */
+            navbarLinks.classList.toggle('md:relative'); /* Reset para desktop */
+            navbarLinks.classList.toggle('md:flex-row'); /* Reset para desktop */
+            navbarLinks.classList.toggle('md:bg-transparent'); /* Reset para desktop */
+            navbarLinks.classList.toggle('md:p-0'); /* Reset para desktop */
+            navbarLinks.classList.toggle('md:rounded-none'); /* Reset para desktop */
+            navbarLinks.classList.toggle('md:shadow-none'); /* Reset para desktop */
+            navbarLinks.classList.toggle('md:space-y-0'); /* Reset para desktop */
+        });
+
+        // Cerrar menú móvil al hacer clic en un enlace
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!navbarLinks.classList.contains('hidden') && window.innerWidth < 768) {
+                    navbarLinks.classList.add('hidden');
+                    navbarLinks.classList.remove('flex', 'flex-col', 'bg-[#2C3E50]', 'absolute', 'top-full', 'right-0', 'w-full', 'p-4', 'rounded-lg', 'shadow-lg', 'space-y-4');
+                }
+            });
+        });
+
+
+        // JavaScript para el ScrollSpy (resaltar enlace activo)
+        const sections = document.querySelectorAll('section[id]');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5 // Porcentaje de la sección visible para considerarla activa
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.id;
+                const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+
+                if (navLink) {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        navLink.classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Asegurar que el enlace HOME esté activo al cargar si la página está en la parte superior
+        window.addEventListener('load', () => {
+            const homeLink = document.querySelector('.nav-link[href="#home"]');
+            if (window.scrollY === 0 && homeLink) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                homeLink.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
